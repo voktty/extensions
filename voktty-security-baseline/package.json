@@ -1,0 +1,22 @@
+{
+  "name": "voktty-security-baseline",
+  "displayName": "Voktty Security Baseline",
+  "version": "0.1.0",
+  "description": "Detecta nombres de archivos potencialmente sensibles entre los archivos no versionados.",
+  "publisher": "voktty",
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "voktty.security.auditNames",
+        "title": "Voktty: Revisar nombres de archivos sensibles"
+      }
+    ],
+    "aiTools": [
+      {
+        "name": "voktty_security_baseline",
+        "description": "Revisa el estado Git y detecta nombres de archivos no versionados que podrían contener secretos. No lee su contenido."
+      }
+    ]
+  }
+}

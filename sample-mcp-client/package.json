@@ -1,0 +1,23 @@
+{
+  "name": "sample-mcp-client",
+  "displayName": "MCP Client (Sample Extension)",
+  "version": "0.1.0",
+  "description": "Cliente MCP de ejemplo modular para conectar herramientas y servidores MCP en caliente",
+  "publisher": "terax",
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mcp.connectServer",
+        "title": "MCP: Conectar Servidor",
+        "icon": "link"
+      }
+    ],
+    "aiTools": [
+      {
+        "name": "mcp_call_tool",
+        "description": "Invoca herramientas desde un servidor MCP externo"
+      }
+    ]
+  }
+}

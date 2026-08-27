@@ -1,0 +1,22 @@
+{
+  "name": "voktty-git-flow",
+  "displayName": "Voktty Git Flow",
+  "version": "0.1.0",
+  "description": "Ofrece un resumen rapido y de solo lectura del repositorio activo.",
+  "publisher": "voktty",
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "voktty.gitFlow.snapshot",
+        "title": "Voktty: Resumen del repositorio Git"
+      }
+    ],
+    "aiTools": [
+      {
+        "name": "voktty_git_snapshot",
+        "description": "Resume la rama, cambios locales y ultimos commits del repositorio activo. Solo realiza lecturas."
+      }
+    ]
+  }
+}
