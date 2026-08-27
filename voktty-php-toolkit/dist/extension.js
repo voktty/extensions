@@ -17,13 +17,13 @@ module.exports = {
         var output = await getStatus(voktty);
         voktty.window.showInformationMessage(output.slice(0, 3500));
       } catch (error) {
-        voktty.window.showErrorMessage("No se pudo consultar PHP y Composer: " + errorMessage(error));
+        voktty.window.showErrorMessage("Could not inspect PHP and Composer: " + errorMessage(error));
       }
     });
 
     var tool = voktty.ai.registerTool({
       name: "voktty_php_status",
-      description: "Consulta versiones de PHP y Composer, extensiones PHP y dependencias directas. Solo realiza lecturas.",
+      description: "Inspects PHP and Composer versions, PHP extensions, and direct dependencies. Read-only.",
       execute: async function () {
         try {
           return await getStatus(voktty);

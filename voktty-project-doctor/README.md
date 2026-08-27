@@ -1,7 +1,10 @@
 # Voktty Project Doctor
 
-Extensión local para comprobar las herramientas disponibles en el workspace activo.
+Read-only example for checking tools available in the active workspace.
 
-Comprueba Git, PHP, Node.js, pnpm, Rust, Cargo, Docker y Python. No escribe archivos ni ejecuta tareas de compilación.
+It checks Git, PHP, Node.js, pnpm, Rust, Cargo, Docker, and Python. It does not
+write files or run build tasks.
 
-Después de recargar las extensiones desde Ajustes, usa `Voktty: Revisar entorno del proyecto` en la paleta de comandos. La herramienta `voktty_project_doctor` queda disponible para el agente y requiere la aprobación normal de herramientas de IA.
+After reloading extensions from Settings, run `Voktty: Check project
+environment` from the command palette. The `voktty_project_doctor` tool is
+also available to the agent through Voktty's normal AI-tool approval flow.

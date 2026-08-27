@@ -18,7 +18,7 @@ module.exports = {
     function startGateway() {
       if (running) {
         terax.window.showInformationMessage(
-          "Web Gateway ya está en ejecución en http://" +
+          "Web Gateway is already running at http://" +
             (config.host === "0.0.0.0" ? "localhost" : config.host) +
             ":" +
             config.port,
@@ -28,23 +28,23 @@ module.exports = {
       try {
         running = true;
         terax.window.showInformationMessage(
-          "🚀 Web Gateway activo en http://" +
+          "🚀 Web Gateway running at http://" +
             (config.host === "0.0.0.0" ? "localhost" : config.host) +
             ":" +
             config.port +
-            " (Usuario: " +
+            " (Username: " +
             config.username +
             ")",
         );
       } catch (e) {
         running = false;
-        terax.window.showErrorMessage("Error al iniciar Web Gateway: " + e.message);
+        terax.window.showErrorMessage("Could not start Web Gateway: " + e.message);
       }
     }
 
     function stopGateway() {
       running = false;
-      terax.window.showInformationMessage("Web Gateway detenido.");
+      terax.window.showInformationMessage("Web Gateway stopped.");
     }
 
     var startCmd = terax.commands.registerCommand("webGateway.start", function () {
@@ -59,12 +59,12 @@ module.exports = {
       terax.window.showInformationMessage(
         "Web Gateway: Host " +
           config.host +
-          ", Puerto " +
+          ", Port " +
           config.port +
-          ", Usuario " +
+          ", Username " +
           config.username +
           " (" +
-          (running ? "Activo" : "Detenido") +
+          (running ? "Running" : "Stopped") +
           ")",
       );
     });
@@ -72,7 +72,7 @@ module.exports = {
     var aiTool = terax.ai.registerTool({
       name: "web_gateway_control",
       description:
-        "Controla el servidor de acceso web remoto de Terax (start, stop, status)",
+        "Controls the Terax remote web gateway (start, stop, status)",
       execute: async function (args) {
         return {
           status: running ? "running" : "stopped",

@@ -17,13 +17,13 @@ module.exports = {
         var output = await getSnapshot(voktty);
         voktty.window.showInformationMessage(output.slice(0, 3500));
       } catch (error) {
-        voktty.window.showErrorMessage("No se pudo consultar Git: " + errorMessage(error));
+        voktty.window.showErrorMessage("Could not inspect Git: " + errorMessage(error));
       }
     });
 
     var tool = voktty.ai.registerTool({
       name: "voktty_git_snapshot",
-      description: "Resume la rama, cambios locales y ultimos commits del repositorio activo. Solo realiza lecturas.",
+      description: "Summarizes the branch, local changes, and recent commits in the active repository. Read-only.",
       execute: async function () {
         try {
           return await getSnapshot(voktty);

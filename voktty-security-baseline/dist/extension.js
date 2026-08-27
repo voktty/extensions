@@ -27,9 +27,9 @@ async function audit(voktty) {
 
 function formatAudit(result) {
   if (!result.suspiciousNames.length) {
-    return "No se detectaron nombres de archivos potencialmente sensibles entre los no versionados.\n\n" + result.status.slice(0, 2500);
+    return "No potentially sensitive filenames were found among untracked files.\n\n" + result.status.slice(0, 2500);
   }
-  return "Archivos que requieren revision:\n" + result.suspiciousNames.join("\n") + "\n\n" + result.status.slice(0, 1800);
+  return "Files requiring review:\n" + result.suspiciousNames.join("\n") + "\n\n" + result.status.slice(0, 1800);
 }
 
 module.exports = {
@@ -39,13 +39,13 @@ module.exports = {
         var result = await audit(voktty);
         voktty.window.showInformationMessage(formatAudit(result).slice(0, 3500));
       } catch (error) {
-        voktty.window.showErrorMessage("No se pudo revisar el workspace: " + errorMessage(error));
+        voktty.window.showErrorMessage("Could not inspect the workspace: " + errorMessage(error));
       }
     });
 
     var tool = voktty.ai.registerTool({
       name: "voktty_security_baseline",
-      description: "Revisa el estado Git y detecta nombres de archivos no versionados que podrían contener secretos. No lee su contenido.",
+      description: "Checks Git status and detects untracked filenames that may contain secrets. Does not read file contents.",
       execute: async function () {
         try {
           return await audit(voktty);

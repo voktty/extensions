@@ -2,20 +2,20 @@
   "name": "voktty-php-toolkit",
   "displayName": "Voktty PHP Toolkit",
   "version": "0.1.0",
-  "description": "Diagnostica PHP, Composer y las extensiones cargadas en el workspace activo.",
+  "description": "Diagnoses PHP, Composer, and loaded extensions in the active workspace.",
   "publisher": "voktty",
   "main": "dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "voktty.php.status",
-        "title": "Voktty: Diagnosticar PHP y Composer"
+        "title": "Voktty: Diagnose PHP and Composer"
       }
     ],
     "aiTools": [
       {
         "name": "voktty_php_status",
-        "description": "Consulta versiones de PHP y Composer, extensiones PHP y dependencias directas. Solo realiza lecturas."
+        "description": "Inspects PHP and Composer versions, PHP extensions, and direct dependencies. Read-only."
       }
     ]
   }

@@ -2,20 +2,20 @@
   "name": "voktty-docker-toolkit",
   "displayName": "Voktty Docker Toolkit",
   "version": "0.1.0",
-  "description": "Consulta el estado de Docker y de los servicios Compose del workspace activo.",
+  "description": "Inspects Docker and Compose service status in the active workspace.",
   "publisher": "voktty",
   "main": "dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "voktty.docker.status",
-        "title": "Voktty: Consultar estado de Docker"
+        "title": "Voktty: Check Docker status"
       }
     ],
     "aiTools": [
       {
         "name": "voktty_docker_status",
-        "description": "Consulta versiones, contenedores y servicios Compose del workspace activo. Solo realiza lecturas."
+        "description": "Inspects Docker versions, containers, and Compose services in the active workspace. Read-only."
       }
     ]
   }

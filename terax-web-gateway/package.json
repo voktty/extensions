@@ -2,32 +2,32 @@
   "name": "terax-web-gateway",
   "displayName": "Web Remote Access Gateway",
   "version": "1.0.0",
-  "description": "Acceso remoto web HTTP para controlar Terax, ejecutar comandos y explorar archivos con autenticación (usuario/clave), puerto y host (localhost / 0.0.0.0)",
+  "description": "HTTP web access for controlling the terminal, running commands, and browsing files with username/password authentication and configurable host and port",
   "publisher": "terax",
   "main": "dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "webGateway.start",
-        "title": "Web Gateway: Iniciar Servidor Web"
+        "title": "Web Gateway: Start Web Server"
       },
       {
         "command": "webGateway.stop",
-        "title": "Web Gateway: Detener Servidor Web"
+        "title": "Web Gateway: Stop Web Server"
       },
       {
         "command": "webGateway.status",
-        "title": "Web Gateway: Ver Estado y URL"
+        "title": "Web Gateway: Show Status and URL"
       },
       {
         "command": "webGateway.openBrowser",
-        "title": "Web Gateway: Abrir en Navegador"
+        "title": "Web Gateway: Open in Browser"
       }
     ],
     "aiTools": [
       {
         "name": "web_gateway_control",
-        "description": "Permite consultar el estado o iniciar/detener el servidor web de acceso remoto de Terax"
+        "description": "Allows the agent to query or start and stop the remote web gateway"
       }
     ]
   }

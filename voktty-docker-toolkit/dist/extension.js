@@ -17,13 +17,13 @@ module.exports = {
         var output = await getStatus(voktty);
         voktty.window.showInformationMessage(output.slice(0, 3500));
       } catch (error) {
-        voktty.window.showErrorMessage("No se pudo consultar Docker: " + errorMessage(error));
+        voktty.window.showErrorMessage("Could not inspect Docker: " + errorMessage(error));
       }
     });
 
     var tool = voktty.ai.registerTool({
       name: "voktty_docker_status",
-      description: "Consulta versiones, contenedores y servicios Compose del workspace activo. Solo realiza lecturas.",
+      description: "Inspects Docker versions, containers, and Compose services in the active workspace. Read-only.",
       execute: async function () {
         try {
           return await getStatus(voktty);

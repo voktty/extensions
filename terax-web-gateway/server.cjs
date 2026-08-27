@@ -55,7 +55,7 @@ function checkAuth(req, config) {
 }
 
 const HTML_PAGE = `<!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -203,27 +203,27 @@ const HTML_PAGE = `<!DOCTYPE html>
       <span class="status-badge">Online</span>
     </div>
     <div style="display:flex; align-items:center; gap:0.5rem;">
-      <button class="btn btn-outline" onclick="clearTerm()">Limpiar</button>
-      <button class="btn" onclick="fetchStatus()">Actualizar</button>
+      <button class="btn btn-outline" onclick="clearTerm()">Clear</button>
+      <button class="btn" onclick="fetchStatus()">Refresh</button>
     </div>
   </header>
 
   <div class="main-grid">
     <div class="sidebar">
       <div class="metric-card">
-        <div class="metric-title">Servidor & Host</div>
-        <div class="metric-val" id="mHost">Cargando...</div>
+        <div class="metric-title">Server & Host</div>
+        <div class="metric-val" id="mHost">Loading...</div>
       </div>
       <div class="metric-card">
-        <div class="metric-title">Sistema Operativo</div>
+        <div class="metric-title">Operating System</div>
         <div class="metric-val" id="mOs">Windows / Node</div>
       </div>
       <div class="metric-card">
-        <div class="metric-title">Memoria RAM</div>
+        <div class="metric-title">Memory</div>
         <div class="metric-val" id="mRam">0 / 0 GB</div>
       </div>
       <div class="metric-card">
-        <div class="metric-title">Ruta de Ejecución</div>
+        <div class="metric-title">Working Directory</div>
         <div class="metric-val" style="font-size:0.75rem;" id="mCwd">...</div>
       </div>
       <div style="margin-top:auto; font-size:0.75rem; color:var(--text-muted); text-align:center;">
@@ -232,13 +232,13 @@ const HTML_PAGE = `<!DOCTYPE html>
     </div>
 
     <div class="terminal-container">
-      <div class="terminal-output" id="output">Terax Web Gateway conectado con éxito.
-Escribe cualquier comando de consola y presiona Enter.
+      <div class="terminal-output" id="output">Terax Web Gateway connected successfully.
+Type any shell command and press Enter.
 -------------------------------------------------------</div>
       <div class="terminal-input-row">
         <span class="terminal-prompt">&gt;</span>
-        <input type="text" id="cmdInput" class="terminal-input" placeholder="Ej: dir, git status, cargo check..." autofocus />
-        <button class="btn" onclick="runCmd()">Ejecutar</button>
+        <input type="text" id="cmdInput" class="terminal-input" placeholder="e.g. dir, git status, cargo check..." autofocus />
+        <button class="btn" onclick="runCmd()">Run</button>
       </div>
     </div>
   </div>
@@ -284,7 +284,7 @@ Escribe cualquier comando de consola y presiona Enter.
         if (data.stderr) output.textContent += data.stderr;
         if (data.error) output.textContent += "Error: " + data.error + "\\n";
       } catch (err) {
-        output.textContent += "Error de red: " + err.message + "\\n";
+        output.textContent += "Network error: " + err.message + "\\n";
       }
       output.scrollTop = output.scrollHeight;
     }
@@ -299,10 +299,10 @@ Escribe cualquier comando de consola y presiona Enter.
 </html>`;
 
 const LOGIN_PAGE = `<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Acceso Terax Web Gateway</title>
+  <title>Terax Web Gateway Login</title>
   <style>
     body {
       background: #0d0f12; color: #f3f4f6; font-family: "Segoe UI", sans-serif;
@@ -326,9 +326,9 @@ const LOGIN_PAGE = `<!DOCTYPE html>
 <body>
   <form class="login-box" method="POST" action="/api/login">
     <h2>Terax Web Gateway</h2>
-    <input type="text" name="username" placeholder="Usuario" required autofocus />
-    <input type="password" name="password" placeholder="Contraseña" required />
-    <button type="submit">Iniciar Sesión</button>
+    <input type="text" name="username" placeholder="Username" required autofocus />
+    <input type="password" name="password" placeholder="Password" required />
+    <button type="submit">Sign In</button>
   </form>
 </body>
 </html>`;
@@ -353,7 +353,7 @@ function startServer() {
           res.end();
         } else {
           res.writeHead(401, { "Content-Type": "text/html; charset=utf-8" });
-          res.end("Credenciales inválidas. <a href='/'>Volver</a>");
+          res.end("Invalid credentials. <a href='/'>Go back</a>");
         }
       });
       return;
@@ -393,7 +393,7 @@ function startServer() {
           const { command } = JSON.parse(body || "{}");
           if (!command) {
             res.writeHead(400, { "Content-Type": "application/json" });
-            return res.end(JSON.stringify({ error: "Comando vacío" }));
+            return res.end(JSON.stringify({ error: "Empty command" }));
           }
           exec(
             command,
@@ -424,7 +424,7 @@ function startServer() {
 
   server.listen(config.port, config.host, () => {
     console.log(
-      `[Terax Web Gateway] Servidor iniciado en http://${config.host}:${config.port}`,
+      `[Terax Web Gateway] Server started at http://${config.host}:${config.port}`,
     );
   });
 

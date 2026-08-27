@@ -21,7 +21,7 @@ async function runTask(voktty, args) {
   var command = requested ? TASKS[requested] : undefined;
   if (!command) {
     return {
-      error: "Tarea no permitida",
+      error: "Task is not allowed",
       available: Object.keys(TASKS)
     };
   }
@@ -38,13 +38,13 @@ module.exports = {
         var output = await listTasks(voktty);
         voktty.window.showInformationMessage(output.slice(0, 3500));
       } catch (error) {
-        voktty.window.showErrorMessage("No se pudieron descubrir las tareas: " + errorMessage(error));
+        voktty.window.showErrorMessage("Could not discover tasks: " + errorMessage(error));
       }
     });
 
     var listTool = voktty.ai.registerTool({
       name: "voktty_list_dev_tasks",
-      description: "Muestra los scripts pnpm y la metadata Cargo del workspace activo. Solo realiza lecturas.",
+      description: "Shows pnpm scripts and Cargo metadata for the active workspace. Read-only.",
       execute: async function () {
         try {
           return await listTasks(voktty);
@@ -56,7 +56,7 @@ module.exports = {
 
     var runTool = voktty.ai.registerTool({
       name: "voktty_run_dev_task",
-      description: "Ejecuta una tarea permitida del workspace activo. Las tareas disponibles son test, checkTypes, lint y build.",
+      description: "Runs an allowlisted task in the active workspace. Available tasks are test, checkTypes, lint, and build.",
       execute: async function (args) {
         try {
           return await runTask(voktty, args);

@@ -1,5 +1,8 @@
 # Voktty PHP Toolkit
 
-Extensión local para diagnosticar proyectos PHP.
+Read-only PHP project diagnostics example.
 
-Consulta PHP, Composer, las extensiones cargadas y las dependencias directas de Composer. No modifica `composer.json`, `composer.lock` ni instala paquetes. La herramienta `voktty_php_status` requiere la aprobación normal de herramientas de IA.
+It checks PHP, Composer, loaded PHP extensions, and direct Composer
+dependencies. It does not modify `composer.json` or `composer.lock`, and it
+does not install packages. The `voktty_php_status` tool uses Voktty's normal
+AI-tool approval flow.

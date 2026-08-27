@@ -2,24 +2,24 @@
   "name": "voktty-dev-tasks",
   "displayName": "Voktty Development Tasks",
   "version": "0.1.0",
-  "description": "Descubre scripts y ejecuta tareas de desarrollo conocidas con aprobacion de IA.",
+  "description": "Discovers project scripts and runs known development tasks with AI approval.",
   "publisher": "voktty",
   "main": "dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "voktty.devTasks.list",
-        "title": "Voktty: Mostrar tareas del proyecto"
+        "title": "Voktty: Show project tasks"
       }
     ],
     "aiTools": [
       {
         "name": "voktty_list_dev_tasks",
-        "description": "Muestra los scripts pnpm y la metadata Cargo del workspace activo. Solo realiza lecturas."
+        "description": "Shows pnpm scripts and Cargo metadata for the active workspace. Read-only."
       },
       {
         "name": "voktty_run_dev_task",
-        "description": "Ejecuta una tarea de desarrollo permitida en el workspace activo. La ejecucion requiere aprobacion."
+        "description": "Runs an allowlisted development task in the active workspace. Execution requires approval."
       }
     ]
   }

@@ -2,20 +2,20 @@
   "name": "voktty-project-doctor",
   "displayName": "Voktty Project Doctor",
   "version": "0.1.0",
-  "description": "Comprueba las herramientas de desarrollo disponibles en el workspace activo.",
+  "description": "Checks development tools available in the active workspace.",
   "publisher": "voktty",
   "main": "dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "voktty.projectDoctor.run",
-        "title": "Voktty: Revisar entorno del proyecto"
+        "title": "Voktty: Check project environment"
       }
     ],
     "aiTools": [
       {
         "name": "voktty_project_doctor",
-        "description": "Comprueba versiones y disponibilidad de herramientas de desarrollo en el workspace activo. Solo realiza lecturas."
+        "description": "Checks development-tool versions and availability in the active workspace. Read-only."
       }
     ]
   }

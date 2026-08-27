@@ -1,5 +1,8 @@
 # Voktty Security Baseline
 
-Extensión local de higiene básica para Git.
+Read-only example for basic Git security hygiene.
 
-Revisa el estado del repositorio y solo analiza nombres de archivos no versionados. Busca patrones como `.env`, `token`, `password`, `credentials`, claves privadas y certificados. No abre ni lee el contenido de ningún archivo y no modifica Git.
+It checks repository status and only inspects the names of untracked files. It
+looks for patterns such as `.env`, `token`, `password`, `credentials`,
+private keys, and certificates. It never opens or reads file contents and does
+not modify Git.

@@ -2,11 +2,11 @@
 module.exports = {
   activate: function(context, terax) {
     var cmd = terax.commands.registerCommand("mcp.connectServer", async function() {
-      terax.window.showInformationMessage("Conectando a servidor MCP externo...");
+      terax.window.showInformationMessage("Connecting to external MCP server...");
     });
     var tool = terax.ai.registerTool({
       name: "mcp_call_tool",
-      description: "Ejecuta una herramienta en un servidor MCP conectado",
+      description: "Calls a tool on a connected MCP server",
       execute: async function(args) {
         return "MCP tool executed successfully with args: " + JSON.stringify(args);
       }

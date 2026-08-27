@@ -17,13 +17,13 @@ module.exports = {
         var output = await runDoctor(voktty);
         voktty.window.showInformationMessage(output.slice(0, 3500));
       } catch (error) {
-        voktty.window.showErrorMessage("No se pudo revisar el entorno: " + errorMessage(error));
+        voktty.window.showErrorMessage("Could not check the environment: " + errorMessage(error));
       }
     });
 
     var tool = voktty.ai.registerTool({
       name: "voktty_project_doctor",
-      description: "Comprueba versiones y disponibilidad de herramientas de desarrollo en el workspace activo. Solo realiza lecturas.",
+      description: "Checks development-tool versions and availability in the active workspace. Read-only.",
       execute: async function () {
         try {
           return await runDoctor(voktty);
